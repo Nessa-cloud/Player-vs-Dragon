@@ -22,10 +22,25 @@ public class Dragon extends Character {
         lowHealthDesc = "A pitiful dragon with sapphire eyes. She is bleeding quite a lot, and is breathing heavily.";
     }
 
+    String[] attacks = {
+         " swipes with her talons!",
+         " breathes fire!",
+         " whips her tail!",
+         " counters!",
+         " swings her wings!",
+         " snaps her teeth!",
+         " stomps her talons!",
+         " pounds!",
+         " tackles!",
+         " slams her tail!",
+         " smashes!"
+      };
+
     // Override the attack method for the dragon.
     @Override
     public int attack() {
-        System.out.println("\nRoxalion breathes fire at you!");
+        int index = random.nextInt(attacks.length);
+        System.out.println(name + attacks[index]);
         return rollDamage();
     }
 }
