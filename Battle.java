@@ -111,31 +111,43 @@ public class Battle {
         System.out.println("You dealt " + damage + " damage.");
     }
 
-    private boolean talk() {
-        if (talkCount >= MAX_TALK) {
-            System.out.println("\nYou have already talked to Roxalion three times.");
-            System.out.println("You cannot talk to her again.");
-            return false;
-        }
+     private boolean talk() {
 
-        talkCount++;
+    	if (talkCount >= MAX_TALK) {
+    		System.out.println("\nYou have already talked to Roxalion three times.");
+    		System.out.println("You cannot talk to her again.");
+    		return false;
+    	}
 
-        System.out.println("\nAttempt to talk to Roxalion.");
-        System.out.println("\"Why do we have to fight?\" you ask.");
+    	talkCount++;
 
-        int previousHealth = player.health;
+    	System.out.println("\nAttempt to talk to Roxalion.");
 
-        player.health = Math.min(
-            player.maxHealth,
-            player.health + TALK_HEALTH_REWARD
-        );
+    	// Each conversation has a different dialogue.
+    	if (talkCount == 1) {
+    		System.out.println("You: Why do we have to fight?");
+    		System.out.println("Roxalion: Because humans never know when to leave a dragon alone!");
+    	}
+    	else if (talkCount == 2) {
+    		System.out.println("You: Have you ever considered anger management?");
+    		System.out.println("Roxalion: I AM perfectly calm!");
+    		System.out.println("Roxalion breathes fire in frustration.");
+    	}
+    	else if (talkCount == 3) {
+    		System.out.println("You: What if I told you that you're a very beautiful dragon?");
+    		System.out.println("Roxalion: Wait... Are you trying to flatter me?");
+    	}
 
-        int healthRestored = player.health - previousHealth;
+    	int previousHealth = player.health;
 
-        System.out.println("You restored " + healthRestored + " health.");
-        System.out.println("Conversations remaining: " + (MAX_TALK - talkCount));
+    	player.health = Math.min(player.maxHealth,player.health + TALK_HEALTH_REWARD);
+    			
+    	int healthRestored = player.health - previousHealth;
 
-        return true;
+    	System.out.println("You restored " + healthRestored + " health.");
+    	System.out.println("Conversations remaining: " + (MAX_TALK - talkCount));
+
+    	return true;
     }
 
     private void heal() {
