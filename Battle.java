@@ -56,8 +56,10 @@ public class Battle {
 
         while (player.health > 0 && dragon.health > 0 && !escaped) {
             System.out.println("\n--- BATTLE STATUS ---");
-            System.out.println(player.name + " Health: " + player.health + "/" + player.maxHealth);
-            System.out.println(dragon.name + " Health: " + dragon.health + "/" + dragon.maxHealth);
+            /* System.out.println(player.name + " Health: " + player.health + "/" + player.maxHealth);
+            System.out.println(dragon.name + " Health: " + dragon.health + "/" + dragon.maxHealth); 
+            
+            player should utilize the check i think*/
 
             int choice = getPlayerChoice();
 
@@ -70,8 +72,9 @@ public class Battle {
                     break;
 
                 case 2:
+                    /* player won't get penalized for talking */
                     dragonResponds = talk();
-                    break;
+                    continue;
 
                 case 3:
                     heal();
@@ -80,7 +83,7 @@ public class Battle {
                 case 4:
                     checkHealth();
                     dragonResponds = false;
-                    break;
+                    continue;
 
                 case 5:
                     escaped = run();
@@ -125,26 +128,32 @@ public class Battle {
 
     	// Each conversation has a different dialogue.
     	if (talkCount == 1) {
-    		System.out.println("You: Why do we have to fight?");
-    		System.out.println("Roxalion: Because humans never know when to leave a dragon alone!");
+    		System.out.println("\"Why do we have to fight?\" you ask.");
+    		System.out.println("Roxalion hisses. \"Because humans never know when to leave a dragon alone!\"");
     	}
     	else if (talkCount == 2) {
-    		System.out.println("You: Have you ever considered anger management?");
-    		System.out.println("Roxalion: I AM perfectly calm!");
+    		System.out.println("\"Have you ever considered anger management?\" you ask.");
+    		System.out.println("Roxalion snarls. \"I AM perfectly calm!\"");
     		System.out.println("Roxalion breathes fire in frustration.");
     	}
     	else if (talkCount == 3) {
-    		System.out.println("You: What if I told you that you're a very beautiful dragon?");
-    		System.out.println("Roxalion: Wait... Are you trying to flatter me?");
+    		System.out.println("\"What if I told you that you're a very beautiful dragon?\" you say.");
+    		System.out.println("Roxalion pauses and tilts her head with a puzzled expression. \"Wait... Are you trying to flatter me?\"");
     	}
 
-    	int previousHealth = player.health;
+    	/* int previousHealth = player.health;
 
     	player.health = Math.min(player.maxHealth,player.health + TALK_HEALTH_REWARD);
     			
     	int healthRestored = player.health - previousHealth;
 
-    	System.out.println("You restored " + healthRestored + " health.");
+    	System.out.println("You restored " + healthRestored + " health."); 
+        
+        player will be rewarded with extra health!*/
+        System.out.println();
+        System.out.println(player.name + " gained health for attempting to be peaceful.");
+		player.health = player.health + 10;
+
     	System.out.println("Conversations remaining: " + (MAX_TALK - talkCount));
 
     	return true;
@@ -206,6 +215,9 @@ public class Battle {
         input.nextLine();
 
         while (true) {
+            System.out.println("\nRoxalion collapses and falls to the ground with a BOOM!");
+		    System.out.println("She eyes " + player.name + "'s approach and tilts her head to you, accepting that she has been beaten.");
+		    System.out.println("As " + player.name + "'s sword gleams in the light, you begin to wonder what you could do. The king did say you had to get rid of the dragon, but must it be so bloody? After all, you two did just fight. It could be a lesson learned for everyone!");
             System.out.println("\nWhat will you do with Roxalion?");
             System.out.println("1. Spare Roxalion");
             System.out.println("2. Kill Roxalion");
@@ -216,11 +228,14 @@ public class Battle {
 
                 if (choice == 1) {
                     System.out.println("\nYou chose to spare Roxalion.");
+                    System.out.println("She gets back up with a confused expression, but wastes no time. She scrambles to the entrance, her claws leaving scratches on the floor, and flies away.");
+                    System.out.println("She will never be seen again.");
                     System.out.println("Roxalion can live!");
                     break;
 
                 } else if (choice == 2) {
                     System.out.println("\nYou chose to kill Roxalion.");
+                    System.out.println("Without any hesitation, " + player.name + " chops her head off with the sword.");
                     System.out.println("Roxalion's story comes to an end!");
                     break;
 
