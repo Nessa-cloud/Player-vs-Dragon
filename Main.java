@@ -27,6 +27,7 @@ public class Main {
             System.out.println("Would you like to customize your character?");
             System.out.println("1. Customzie your knight");
             System.out.println("2. Use preset");
+            System.out.print("Enter your choice: ");
 
             String choice = input.nextLine();
 
@@ -74,7 +75,8 @@ public class Main {
         with what the player wants, it needs a while loop to 
         ensure the player must say something*/
         while (true) {
-            System.out.println("What is your knight's name?: ");
+            System.out.println();
+            System.out.print("What is your knight's name?: ");
             String name = input.nextLine().trim();
 
             if (name.isBlank()) {
@@ -93,7 +95,8 @@ public class Main {
 
         /* house name should work similarly to the knight's name */
         while (true) {
-            System.out.println("What house does your knight originate from?: ");
+            System.out.println();
+            System.out.print("What house does your knight originate from?: ");
             String houseName = input.nextLine();
 
             if (houseName.isBlank()) {
@@ -114,6 +117,7 @@ public class Main {
             System.out.println("1. he/him");
             System.out.println("2. she/her");
             System.out.println("3. they/them");
+            System.out.print("Enter your choice: ");
 
             String choice = input.nextLine();
 
